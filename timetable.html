@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-<title>Discipline OS • Complete + No Social Media + More Achievements + Expense Tracker</title>
+<title>Discipline OS • Complete + No Social Media + More Achievements</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -18,7 +18,6 @@
   --accent3: #ff375f;
   --accent4: #ff9f0a;
   --accent5: #bf5af2;
-  --accent6: #ff2d55; /* For expenses */
   --border: rgba(255,255,255,0.1);
 }
 
@@ -73,7 +72,6 @@ backdrop-filter: blur(40px);
 .btn-success{background: var(--accent2); color: white; border: none;}
 .btn-warning{background: var(--accent4); color: white; border: none;}
 .btn-purple{background: var(--accent5); color: white; border: none;}
-.btn-expense{background: var(--accent6); color: white; border: none;}
 
 /* ============ GREETING CARD ============ */
 .greeting-card {
@@ -774,260 +772,6 @@ backdrop-filter: blur(40px);
   border: 0.5px solid #8e8e93;
 }
 
-/* ============ EXPENSE TRACKER CARD ============ */
-.expense-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  border-radius: 32px;
-  padding: 24px;
-  margin: 20px auto;
-  max-width: 1100px;
-  border: 0.5px solid var(--border);
-  box-shadow: 0 30px 80px rgba(0,0,0,.7);
-}
-
-.expense-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.expense-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.expense-title i {
-  color: var(--accent6);
-  font-size: 24px;
-}
-
-.expense-budget-setup {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.expense-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-bottom: 20px;
-}
-
-@media (max-width: 768px) {
-  .expense-stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.expense-stat {
-  background: var(--bg);
-  border-radius: 24px;
-  padding: 20px;
-  border: 0.5px solid var(--border);
-  text-align: center;
-}
-
-.expense-stat-label {
-  font-size: 14px;
-  color: var(--text);
-  opacity: 0.7;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.expense-stat-value {
-  font-size: 32px;
-  font-weight: 700;
-}
-
-.expense-stat.spent .expense-stat-value { color: var(--accent3); }
-.expense-stat.budget .expense-stat-value { color: var(--accent2); }
-.expense-stat.remaining .expense-stat-value { color: var(--accent4); }
-.expense-stat.saved .expense-stat-value { color: var(--accent); }
-
-.expense-progress {
-  width: 100%;
-  height: 12px;
-  background: var(--bg);
-  border-radius: 12px;
-  overflow: hidden;
-  margin: 15px 0 25px;
-}
-
-.expense-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent2), var(--accent4));
-  border-radius: 12px;
-  transition: width 0.6s;
-}
-
-.expense-progress.warning .expense-progress-fill {
-  background: linear-gradient(90deg, var(--accent4), var(--accent3));
-}
-
-.expense-progress.danger .expense-progress-fill {
-  background: var(--accent3);
-}
-
-.expense-categories {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin: 20px 0;
-}
-
-@media (max-width: 480px) {
-  .expense-categories {
-    grid-template-columns: 1fr;
-  }
-}
-
-.expense-category-item {
-  background: var(--bg);
-  border-radius: 20px;
-  padding: 15px;
-  border: 0.5px solid var(--border);
-}
-
-.expense-category-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.expense-category-name {
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.expense-category-amount {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--accent3);
-}
-
-.expense-category-budget {
-  font-size: 12px;
-  opacity: 0.7;
-  margin-bottom: 5px;
-}
-
-.expense-category-progress {
-  width: 100%;
-  height: 6px;
-  background: var(--bg-card);
-  border-radius: 6px;
-  overflow: hidden;
-  margin: 8px 0;
-}
-
-.expense-category-progress-fill {
-  height: 100%;
-  background: var(--accent3);
-  border-radius: 6px;
-  transition: width 0.3s;
-}
-
-.expense-category-progress-fill.good { background: var(--accent2); }
-.expense-category-progress-fill.warning { background: var(--accent4); }
-.expense-category-progress-fill.danger { background: var(--accent3); }
-
-.expense-table-container {
-  max-height: 300px;
-  overflow-y: auto;
-  border-radius: 20px;
-  background: var(--bg);
-  padding: 4px;
-  margin: 20px 0;
-}
-
-.expense-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-
-.expense-table th {
-  text-align: left;
-  padding: 12px;
-  color: var(--accent6);
-  font-weight: 600;
-  font-size: 13px;
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  background: var(--bg);
-}
-
-.expense-table td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
-}
-
-.expense-table tr:last-child td {
-  border-bottom: none;
-}
-
-.expense-delete-btn {
-  background: transparent;
-  border: none;
-  color: var(--accent3);
-  opacity: 0.6;
-  cursor: pointer;
-  padding: 5px 10px;
-  border-radius: 15px;
-}
-
-.expense-delete-btn:hover {
-  opacity: 1;
-  background: rgba(255,55,95,0.1);
-}
-
-.add-expense-row {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-  flex-wrap: wrap;
-  align-items: center;
-  background: var(--bg);
-  padding: 20px;
-  border-radius: 20px;
-  border: 0.5px solid var(--border);
-}
-
-.add-expense-row input,
-.add-expense-row select {
-  padding: 10px 16px;
-  background: var(--bg-card);
-  border: 0.5px solid var(--border);
-  color: var(--text);
-  border-radius: 30px;
-  font-size: 14px;
-}
-
-.add-expense-row input[type="text"] {
-  flex: 2;
-  min-width: 200px;
-}
-
-.add-expense-row input[type="number"] {
-  width: 120px;
-}
-
 /* ============ TIMETABLE CARD ============ */
 .timetable-card {
   background: var(--bg-card);
@@ -1600,7 +1344,6 @@ backdrop-filter:blur(10px);
 .focus-mode .timetable-card,
 .focus-mode .calorie-card,
 .focus-mode .nutrition-card,
-.focus-mode .expense-card,
 .focus-mode .days,
 .focus-mode .date-navigation,
 .focus-mode .sub-header,
@@ -1682,71 +1425,6 @@ backdrop-filter:blur(10px);
 .hidden{display:none;}
 .w-100{width:100%;}
 .mt-20{margin-top:20px;}
-
-/* ============ HABIT MANAGEMENT ============ */
-.habit-management-bar {
-  display: flex;
-  gap: 10px;
-  margin: 20px auto;
-  max-width: 1100px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.add-habit-form {
-  background: var(--bg-card);
-  border-radius: 32px;
-  padding: 24px;
-  margin: 20px auto;
-  max-width: 1100px;
-  border: 0.5px solid var(--border);
-  display: none;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 15px;
-  align-items: end;
-}
-
-.add-habit-form.active {
-  display: grid;
-}
-
-.add-habit-form input,
-.add-habit-form select {
-  padding: 12px 16px;
-  background: var(--bg);
-  border: 0.5px solid var(--border);
-  color: var(--text);
-  border-radius: 30px;
-  font-size: 14px;
-}
-
-.add-habit-form .form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.add-habit-form .form-group label {
-  font-size: 12px;
-  opacity: 0.7;
-}
-
-.habit-delete-btn {
-  background: transparent;
-  border: none;
-  color: var(--accent3);
-  cursor: pointer;
-  padding: 8px 12px;
-  border-radius: 20px;
-  font-size: 14px;
-  transition: all 0.2s;
-  margin-left: 8px;
-}
-
-.habit-delete-btn:hover {
-  background: rgba(255,55,95,0.1);
-  transform: scale(1.1);
-}
 </style>
 </head>
 <body>
@@ -1779,7 +1457,6 @@ backdrop-filter:blur(10px);
     <button id="achievementsBtn" class="btn"><i class="fas fa-trophy"></i> Achievements</button>
     <button id="timetableBtn" class="btn btn-warning"><i class="fas fa-table"></i> Schedule</button>
     <button id="calorieBtn" class="btn btn-purple"><i class="fas fa-fire"></i> Calories</button>
-    <button id="expenseBtn" class="btn btn-expense"><i class="fas fa-wallet"></i> Expenses</button>
   </div>
 </div>
 
@@ -1841,77 +1518,6 @@ backdrop-filter:blur(10px);
       <div class="summary-title">Weakest Day</div>
       <div><span class="weakest-day" id="weakestDay">Sunday</span></div>
     </div>
-  </div>
-</div>
-
-<!-- ============ EXPENSE TRACKER CARD ============ -->
-<div class="expense-card" id="expenseCard">
-  <div class="expense-header">
-    <div class="expense-title">
-      <i class="fas fa-wallet"></i>
-      <h2 style="color:var(--accent6);">EXPENSE TRACKER - <span id="expenseDate"></span></h2>
-    </div>
-    <div class="expense-budget-setup">
-      <input type="number" id="monthlyBudgetInput" placeholder="Monthly Budget" style="width:140px; padding:10px; background:var(--bg); border:0.5px solid var(--border); border-radius:30px; color:var(--text);">
-      <button id="setBudgetBtn" class="btn btn-expense"><i class="fas fa-save"></i> Set Budget</button>
-    </div>
-  </div>
-
-  <div class="expense-stats">
-    <div class="expense-stat spent">
-      <div class="expense-stat-label"><i class="fas fa-credit-card"></i> Spent</div>
-      <div class="expense-stat-value" id="totalSpent">0</div>
-    </div>
-    <div class="expense-stat budget">
-      <div class="expense-stat-label"><i class="fas fa-coins"></i> Budget</div>
-      <div class="expense-stat-value" id="totalBudget">0</div>
-    </div>
-    <div class="expense-stat remaining">
-      <div class="expense-stat-label"><i class="fas fa-piggy-bank"></i> Remaining</div>
-      <div class="expense-stat-value" id="remainingBudget">0</div>
-    </div>
-    <div class="expense-stat saved">
-      <div class="expense-stat-label"><i class="fas fa-chart-line"></i> Daily Avg</div>
-      <div class="expense-stat-value" id="dailyAvg">0</div>
-    </div>
-  </div>
-
-  <div class="expense-progress" id="budgetProgress">
-    <div class="expense-progress-fill" id="budgetProgressFill" style="width:0%"></div>
-  </div>
-
-  <div class="expense-categories" id="expenseCategories"></div>
-
-  <div class="expense-table-container">
-    <table class="expense-table" id="expenseTable">
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Category</th>
-          <th>Description</th>
-          <th>Amount</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody id="expenseTableBody"></tbody>
-    </table>
-  </div>
-
-  <div class="add-expense-row">
-    <select id="expenseCategory">
-      <option value="Food & Dining">🍔 Food & Dining</option>
-      <option value="Groceries">🛒 Groceries</option>
-      <option value="Transport">🚗 Transport</option>
-      <option value="Entertainment">🎮 Entertainment</option>
-      <option value="Shopping">🛍️ Shopping</option>
-      <option value="Bills">📄 Bills</option>
-      <option value="Health">💊 Health</option>
-      <option value="Education">📚 Education</option>
-      <option value="Other">📦 Other</option>
-    </select>
-    <input type="text" id="expenseDescription" placeholder="Description">
-    <input type="number" id="expenseAmount" placeholder="Amount">
-    <button id="addExpenseBtn" class="btn btn-expense"><i class="fas fa-plus"></i> Add Expense</button>
   </div>
 </div>
 
@@ -2028,63 +1634,6 @@ backdrop-filter:blur(10px);
   <div id="calorieImprovementContainer"></div>
 </div>
 
-<!-- ============ HABIT MANAGEMENT CONTROLS ============ -->
-<div class="habit-management-bar">
-  <button id="showAddHabitBtn" class="btn btn-success"><i class="fas fa-plus"></i> Add New Habit</button>
-  <button id="resetHabitsBtn" class="btn btn-danger"><i class="fas fa-undo"></i> Reset to Default</button>
-</div>
-
-<!-- Add Habit Form -->
-<div id="addHabitForm" class="add-habit-form">
-  <div class="form-group">
-    <label>Habit Name</label>
-    <input type="text" id="newHabitName" placeholder="e.g., Read Books">
-  </div>
-  <div class="form-group">
-    <label>Category</label>
-    <select id="newHabitCategory">
-      <option value="study">📚 Study</option>
-      <option value="health">💪 Health</option>
-      <option value="discipline">🎯 Discipline</option>
-    </select>
-  </div>
-  <div class="form-group">
-    <label>Icon</label>
-    <select id="newHabitIcon">
-      <option value="📚">📚 Book</option>
-      <option value="💻">💻 Coding</option>
-      <option value="🧘">🧘 Meditation</option>
-      <option value="💧">💧 Water</option>
-      <option value="🥩">🥩 Protein</option>
-      <option value="🚭">🚭 No Smoking</option>
-      <option value="🍷">🍷 No Alcohol</option>
-      <option value="🍔">🍔 No Junk</option>
-      <option value="🚫">🚫 No Masturbation</option>
-      <option value="📱">📱 No Social Media</option>
-      <option value="🧺">🧺 Laundry</option>
-      <option value="🧹">🧹 Clean Room</option>
-    </select>
-  </div>
-  <div class="form-group">
-    <label>Measurement Type</label>
-    <select id="newHabitType">
-      <option value="bool">✅ On/Off</option>
-      <option value="time">⏱️ Time (minutes)</option>
-      <option value="ml">💧 Volume (ml)</option>
-      <option value="g">⚖️ Weight (g)</option>
-      <option value="caps">💊 Capsules</option>
-    </select>
-  </div>
-  <div class="form-group" id="newHabitOptionsContainer" style="display:none;">
-    <label>Options (comma-separated)</label>
-    <input type="text" id="newHabitOptions" placeholder="e.g., 10,20,30">
-  </div>
-  <div style="display: flex; gap: 10px;">
-    <button id="saveNewHabitBtn" class="btn btn-primary"><i class="fas fa-save"></i> Save Habit</button>
-    <button id="cancelAddHabitBtn" class="btn"><i class="fas fa-times"></i> Cancel</button>
-  </div>
-</div>
-
 <!-- ============ HABITS SECTION ============ -->
 <div class="card">
   <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2197,22 +1746,6 @@ backdrop-filter:blur(10px);
   </div>
 </div>
 
-<!-- ============ EXPENSE CHARTS SECTION ============ -->
-<div class="section-separator" style="margin-top:40px;">
-  <h3 style="background:var(--accent6);">💰 EXPENSE INSIGHTS</h3>
-</div>
-
-<div class="chart-grid-bottom">
-  <div class="chart-card">
-    <div class="chart-header"><h2><i class="fas fa-chart-pie" style="color:var(--accent6);"></i> EXPENSES BY CATEGORY</h2><span id="topCategory">Top: Food</span></div>
-    <canvas id="expenseCategoryChart"></canvas>
-  </div>
-  <div class="chart-card">
-    <div class="chart-header"><h2><i class="fas fa-chart-line" style="color:var(--accent6);"></i> MONTHLY TREND</h2><span id="monthlyExpenseAvg">0</span></div>
-    <canvas id="expenseMonthlyChart"></canvas>
-  </div>
-</div>
-
 <!-- ============ MODALS ============ -->
 <div id="nutritionGoalModal" class="modal">
   <div class="modal-content">
@@ -2321,22 +1854,21 @@ let MOOD_ENERGY = JSON.parse(localStorage.getItem("moodEnergy") || "{}");
 let CALORIE_GOAL = parseInt(localStorage.getItem("calorieGoal") || "2000");
 let CALORIE_DATA = JSON.parse(localStorage.getItem("calorieData") || "{}");
 
-// ============ EXPENSE TRACKER ============
-let MONTHLY_BUDGET = parseFloat(localStorage.getItem("monthlyBudget") || "0");
-let EXPENSES = JSON.parse(localStorage.getItem("expenses") || "[]");
-
-const EXPENSE_CATEGORIES = [
-  'Food & Dining', 'Groceries', 'Transport', 'Entertainment', 
-  'Shopping', 'Bills', 'Health', 'Education', 'Other'
-];
-
 let USER_NAME = localStorage.getItem("userName") || "there";
 let LAST_DATE = localStorage.getItem("lastDate") || getTodayKey();
 
-// ============ DYNAMIC HABITS ============
-let CUSTOM_HABITS = JSON.parse(localStorage.getItem("customHabits") || "[]");
+const HABIT_CONFIG = {
+  Coding: { goalKey: 'Coding', valueKey: 'time', unit: 'min', icon: '💻' },
+  Theory: { goalKey: 'Theory', valueKey: 'time', unit: 'min', icon: '📚' },
+  Meditation: { goalKey: 'Meditation', valueKey: 'time', unit: 'min', icon: '🧘' },
+  Water: { goalKey: 'Water', valueKey: 'ml', unit: 'ml', icon: '💧' },
+  Protein: { goalKey: 'Protein', valueKey: 'g', unit: 'g', icon: '🥩' },
+  FishOil: { goalKey: 'FishOil', valueKey: 'caps', unit: 'caps', icon: '🐟' },
+  Creatine: { goalKey: 'Creatine', valueKey: 'g', unit: 'g', icon: '💊' }
+};
 
-const DEFAULT_HABITS = {
+// ============ HABITS WITH NO SOCIAL MEDIA ADDED ============
+const HABITS = {
   study: [
     { name: "Coding", options: { time: [30,60,90,120] }, icon: '💻' },
     { name: "Theory", options: { time: [30,60,90,120] }, icon: '📚' }
@@ -2359,124 +1891,8 @@ const DEFAULT_HABITS = {
   ]
 };
 
-// Merge custom habits with defaults
-function getHabits() {
-  const habits = JSON.parse(JSON.stringify(DEFAULT_HABITS)); // Deep clone
-  CUSTOM_HABITS.forEach(custom => {
-    if (custom.category && habits[custom.category]) {
-      habits[custom.category].push({
-        name: custom.name,
-        options: custom.options,
-        icon: custom.icon,
-        custom: true,
-        id: custom.id
-      });
-    }
-  });
-  return habits;
-}
-
-let HABITS = getHabits();
-
-function saveCustomHabits() {
-  localStorage.setItem("customHabits", JSON.stringify(CUSTOM_HABITS));
-  HABITS = getHabits();
-  renderAll();
-  updateAllCharts();
-}
-
-function addCustomHabit(name, category, icon, type, options) {
-  const newHabit = {
-    id: Date.now().toString(),
-    name,
-    category,
-    icon,
-    options: {}
-  };
-  
-  if (type === 'bool') {
-    newHabit.options = { bool: true };
-  } else {
-    const optsArray = options.split(',').map(Number).filter(n => !isNaN(n));
-    if (optsArray.length > 0) {
-      newHabit.options[type] = optsArray;
-    } else {
-      newHabit.options[type] = type === 'time' ? [30,60,90] : [1,2,3];
-    }
-  }
-  
-  CUSTOM_HABITS.push(newHabit);
-  saveCustomHabits();
-  
-  // Add goal for new habit
-  if (!GOALS[name]) {
-    GOALS[name] = 100;
-    localStorage.setItem('disciplineGoals', JSON.stringify(GOALS));
-  }
-}
-
-function deleteCustomHabit(habitId, habitName) {
-  CUSTOM_HABITS = CUSTOM_HABITS.filter(h => h.id !== habitId);
-  
-  // Remove all data for this habit
-  Object.keys(state.data).forEach(key => {
-    if (key.includes(`_${habitName}`)) {
-      delete state.data[key];
-    }
-  });
-  
-  // Remove from goals
-  if (GOALS[habitName]) {
-    delete GOALS[habitName];
-    localStorage.setItem('disciplineGoals', JSON.stringify(GOALS));
-  }
-  
-  saveCustomHabits();
-  saveData();
-  renderAll();
-  updateAllCharts();
-  showToast(`Habit "${habitName}" deleted`, 2000);
-}
-
-function resetToDefaultHabits() {
-  if (confirm('Reset all habits to default? This will delete all custom habits.')) {
-    CUSTOM_HABITS = [];
-    saveCustomHabits();
-    
-    // Remove custom habit data
-    Object.keys(state.data).forEach(key => {
-      const habitName = key.split('_')[1];
-      if (habitName && !Object.values(DEFAULT_HABITS).flat().some(h => h.name === habitName)) {
-        delete state.data[key];
-      }
-    });
-    
-    // Reset goals to defaults
-    GOALS = {
-      Coding: 90, Theory: 90, Meditation: 20, Water: 4000, Protein: 150, FishOil: 2, Creatine: 5
-    };
-    localStorage.setItem('disciplineGoals', JSON.stringify(GOALS));
-    
-    saveData();
-    renderAll();
-    updateAllCharts();
-    showToast('Reset to default habits', 2000);
-  }
-}
-
-// ============ HABIT CONFIG ============
-function getHabitConfig(habitName) {
-  const allHabits = Object.values(HABITS).flat();
-  const habit = allHabits.find(h => h.name === habitName);
-  if (!habit) return null;
-  
-  const options = habit.options;
-  if (options.time) return { goalKey: habitName, valueKey: 'time', unit: 'min', icon: habit.icon };
-  if (options.ml) return { goalKey: habitName, valueKey: 'ml', unit: 'ml', icon: habit.icon };
-  if (options.g) return { goalKey: habitName, valueKey: 'g', unit: 'g', icon: habit.icon };
-  if (options.caps) return { goalKey: habitName, valueKey: 'caps', unit: 'caps', icon: habit.icon };
-  return { goalKey: habitName, valueKey: 'bool', unit: '', icon: habit.icon };
-}
+let WEEKLY_TIMETABLE = JSON.parse(localStorage.getItem("weeklyTimetable") || "{}");
+for (let d = 0; d < 7; d++) if (!WEEKLY_TIMETABLE[d]) WEEKLY_TIMETABLE[d] = {};
 
 function getTodayKey() {
   const d = new Date();
@@ -2542,7 +1958,6 @@ function updateDateDisplay() {
   document.getElementById('activityDateLabel').innerHTML = `<i class="fas fa-circle" style="color:var(--accent3);"></i> DAILY HABITS - ${d.toLocaleDateString('en-US', { month:'short', day:'numeric' })}`;
   document.getElementById('calorieDate').textContent = d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
   document.getElementById('nutritionDate').textContent = d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
-  document.getElementById('expenseDate').textContent = d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
 }
 
 function previousDay() {
@@ -2554,7 +1969,6 @@ function previousDay() {
   renderCalorieTracker();
   renderNutritionPlanner();
   renderTimetableForDay(d.getDay());
-  renderExpenseTracker();
   updateAllCharts();
   showToast(`Viewing ${d.toLocaleDateString()}`);
 }
@@ -2569,7 +1983,6 @@ function nextDay() {
     renderCalorieTracker();
     renderNutritionPlanner();
     renderTimetableForDay(d.getDay());
-    renderExpenseTracker();
     updateAllCharts();
     showToast(`Viewing ${d.toLocaleDateString()}`);
   } else showToast("Can't view future");
@@ -2582,7 +1995,6 @@ function goToToday() {
   renderCalorieTracker();
   renderNutritionPlanner();
   renderTimetableForDay(new Date().getDay());
-  renderExpenseTracker();
   updateAllCharts();
   showToast('Viewing today');
 }
@@ -2608,7 +2020,6 @@ function renderDaySelector() {
         renderCalorieTracker();
         renderNutritionPlanner();
         renderTimetableForDay(i);
-        renderExpenseTracker();
         updateAllCharts();
         showToast(`Viewing ${cd.toLocaleDateString()}`);
       } else showToast("Can't view future");
@@ -2623,10 +2034,10 @@ function calculateHabitPercent(section, dateKey = null) {
   (HABITS[section] || []).forEach(h => {
     const key = `${dk}_${h.name}`;
     if (state.data[key] === true) {
-      const cfg = getHabitConfig(h.name);
-      if (cfg && cfg.valueKey !== 'bool') {
+      const cfg = HABIT_CONFIG[h.name];
+      if (cfg) {
         const val = state.data[`${dk}_${h.name}_${cfg.valueKey}`] || 0;
-        const goal = GOALS[cfg.goalKey] || 100;
+        const goal = GOALS[cfg.goalKey];
         if (val > 0 && goal > 0) { total++; completed += Math.min(val / goal, 1); }
       } else { total++; completed++; }
     }
@@ -2636,10 +2047,7 @@ function calculateHabitPercent(section, dateKey = null) {
 
 function calculateOverallPercent(dateKey = null) {
   const d = dateKey || state.selectedDateKey;
-  const sections = ['study', 'health', 'discipline'];
-  let total = 0;
-  sections.forEach(s => total += calculateHabitPercent(s, d));
-  return Math.round(total / 3);
+  return Math.round((calculateHabitPercent('study', d) + calculateHabitPercent('health', d) + calculateHabitPercent('discipline', d)) / 3);
 }
 
 function calculateTrueStreak() {
@@ -2693,9 +2101,7 @@ function renderDashboard() {
       const dk = state.selectedDateKey;
       const base = `${dk}_${item.name}`;
       const li = document.createElement('li');
-      const deleteBtn = item.custom ? `<button class="habit-delete-btn" onclick="deleteCustomHabit('${item.id}', '${item.name}')"><i class="fas fa-trash"></i></button>` : '';
-      
-      li.innerHTML = `<span><span style="font-size:18px; margin-right:8px;">${item.icon}</span> ${item.name} ${deleteBtn}</span>`;
+      li.innerHTML = `<span><span style="font-size:18px; margin-right:8px;">${item.icon}</span> ${item.name}</span>`;
       
       const right = document.createElement('div'); right.className = 'taskRight';
       let selectKey = null, hasSelect = false;
@@ -3150,291 +2556,6 @@ function renderCalorieTracker() {
   document.getElementById('calorieImprovementContainer').innerHTML = improvementHtml;
 }
 
-// ============ EXPENSE TRACKER FUNCTIONS ============
-let expenseCategoryChart = null;
-let expenseMonthlyChart = null;
-
-function renderExpenseTracker() {
-  const dateKey = state.selectedDateKey;
-  const currentDate = parseDateKey(dateKey);
-  const currentMonth = currentDate.getMonth();
-  const currentYear = currentDate.getFullYear();
-  
-  // Filter expenses for current month
-  const monthlyExpenses = EXPENSES.filter(e => {
-    const expDate = new Date(e.date);
-    return expDate.getMonth() === currentMonth && expDate.getFullYear() === currentYear;
-  });
-  
-  // Calculate totals
-  const totalSpent = monthlyExpenses.reduce((sum, e) => sum + e.amount, 0);
-  const remaining = MONTHLY_BUDGET - totalSpent;
-  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-  const daysPassed = Math.min(currentDate.getDate(), daysInMonth);
-  const dailyAvg = daysPassed > 0 ? Math.round(totalSpent / daysPassed) : 0;
-  
-  // Update display
-  document.getElementById('totalSpent').textContent = `$${totalSpent.toFixed(2)}`;
-  document.getElementById('totalBudget').textContent = MONTHLY_BUDGET > 0 ? `$${MONTHLY_BUDGET.toFixed(2)}` : 'Not set';
-  document.getElementById('remainingBudget').textContent = MONTHLY_BUDGET > 0 ? `$${remaining.toFixed(2)}` : '-';
-  document.getElementById('dailyAvg').textContent = dailyAvg > 0 ? `$${dailyAvg}` : '-';
-  
-  // Update budget progress
-  const budgetProgress = document.getElementById('budgetProgress');
-  const budgetFill = document.getElementById('budgetProgressFill');
-  if (MONTHLY_BUDGET > 0) {
-    const percent = Math.min((totalSpent / MONTHLY_BUDGET) * 100, 100);
-    budgetFill.style.width = percent + '%';
-    
-    // Color coding
-    budgetProgress.classList.remove('warning', 'danger');
-    if (percent >= 90) budgetProgress.classList.add('danger');
-    else if (percent >= 75) budgetProgress.classList.add('warning');
-  } else {
-    budgetFill.style.width = '0%';
-  }
-  
-  // Render category breakdown
-  renderExpenseCategories(monthlyExpenses);
-  
-  // Render expense table
-  renderExpenseTable(monthlyExpenses);
-  
-  // Update expense charts
-  updateExpenseCharts(monthlyExpenses);
-}
-
-function renderExpenseCategories(expenses) {
-  const container = document.getElementById('expenseCategories');
-  const categoryTotals = {};
-  
-  EXPENSE_CATEGORIES.forEach(cat => categoryTotals[cat] = 0);
-  expenses.forEach(e => categoryTotals[e.category] += e.amount);
-  
-  let html = '';
-  EXPENSE_CATEGORIES.forEach(cat => {
-    const amount = categoryTotals[cat];
-    if (amount > 0 || cat === 'Other') { // Show all categories that have expenses
-      const percent = MONTHLY_BUDGET > 0 ? Math.min((amount / MONTHLY_BUDGET) * 100, 100) : 0;
-      const progressClass = percent >= 90 ? 'danger' : percent >= 75 ? 'warning' : 'good';
-      
-      html += `
-        <div class="expense-category-item">
-          <div class="expense-category-header">
-            <span class="expense-category-name">${cat}</span>
-            <span class="expense-category-amount">$${amount.toFixed(2)}</span>
-          </div>
-          ${MONTHLY_BUDGET > 0 ? `
-            <div class="expense-category-budget">${percent.toFixed(1)}% of budget</div>
-            <div class="expense-category-progress">
-              <div class="expense-category-progress-fill ${progressClass}" style="width:${percent}%"></div>
-            </div>
-          ` : ''}
-        </div>
-      `;
-    }
-  });
-  
-  if (html === '') {
-    html = '<p style="text-align:center; padding:20px; opacity:0.7;">No expenses this month</p>';
-  }
-  
-  container.innerHTML = html;
-}
-
-function renderExpenseTable(expenses) {
-  const tbody = document.getElementById('expenseTableBody');
-  const sorted = [...expenses].sort((a, b) => new Date(b.date) - new Date(a.date));
-  
-  tbody.innerHTML = '';
-  
-  sorted.forEach((expense, index) => {
-    const date = new Date(expense.date).toLocaleDateString();
-    const categoryIcon = {
-      'Food & Dining': '🍔',
-      'Groceries': '🛒',
-      'Transport': '🚗',
-      'Entertainment': '🎮',
-      'Shopping': '🛍️',
-      'Bills': '📄',
-      'Health': '💊',
-      'Education': '📚',
-      'Other': '📦'
-    }[expense.category] || '📦';
-    
-    const row = document.createElement('tr');
-    row.innerHTML = `
-      <td>${date}</td>
-      <td>${categoryIcon} ${expense.category}</td>
-      <td>${expense.description}</td>
-      <td>$${expense.amount.toFixed(2)}</td>
-      <td><button class="expense-delete-btn" onclick="deleteExpense(${expense.id})"><i class="fas fa-trash"></i></button></td>
-    `;
-    tbody.appendChild(row);
-  });
-  
-  if (sorted.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:40px;">No expenses recorded</td></tr>';
-  }
-}
-
-function updateExpenseCharts(monthlyExpenses) {
-  // Category pie chart
-  const ctxCat = document.getElementById('expenseCategoryChart')?.getContext('2d');
-  if (ctxCat) {
-    const categoryTotals = {};
-    EXPENSE_CATEGORIES.forEach(cat => categoryTotals[cat] = 0);
-    monthlyExpenses.forEach(e => categoryTotals[e.category] += e.amount);
-    
-    const data = Object.entries(categoryTotals)
-      .filter(([_, amount]) => amount > 0)
-      .map(([category, amount]) => amount);
-    
-    const labels = Object.entries(categoryTotals)
-      .filter(([_, amount]) => amount > 0)
-      .map(([category, _]) => category);
-    
-    if (expenseCategoryChart) expenseCategoryChart.destroy();
-    
-    expenseCategoryChart = new Chart(ctxCat, {
-      type: 'doughnut',
-      data: {
-        labels: labels,
-        datasets: [{
-          data: data,
-          backgroundColor: [
-            '#ff2d55', '#ff9f0a', '#30d158', '#0a84ff', 
-            '#bf5af2', '#ff375f', '#5e5ce6', '#64d2ff', '#8e8e93'
-          ],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: true,
-        plugins: {
-          legend: { display: false }
-        },
-        cutout: '65%'
-      }
-    });
-    
-    // Update top category
-    const topCategory = Object.entries(categoryTotals)
-      .sort((a, b) => b[1] - a[1])
-      .filter(([_, amount]) => amount > 0)[0];
-    
-    document.getElementById('topCategory').textContent = topCategory ? topCategory[0] : 'No expenses';
-  }
-  
-  // Monthly trend chart
-  const ctxMonth = document.getElementById('expenseMonthlyChart')?.getContext('2d');
-  if (ctxMonth) {
-    // Get last 30 days of expenses
-    const today = new Date();
-    const last30Days = [];
-    const dailyTotals = {};
-    
-    for (let i = 29; i >= 0; i--) {
-      const date = new Date(today);
-      date.setDate(today.getDate() - i);
-      const dateStr = date.toLocaleDateString();
-      last30Days.push(dateStr);
-      dailyTotals[dateStr] = 0;
-    }
-    
-    EXPENSES.forEach(e => {
-      const expDate = new Date(e.date).toLocaleDateString();
-      if (dailyTotals.hasOwnProperty(expDate)) {
-        dailyTotals[expDate] += e.amount;
-      }
-    });
-    
-    const data = last30Days.map(date => dailyTotals[date]);
-    
-    if (expenseMonthlyChart) expenseMonthlyChart.destroy();
-    
-    expenseMonthlyChart = new Chart(ctxMonth, {
-      type: 'bar',
-      data: {
-        labels: last30Days.map((_, i) => i + 1),
-        datasets: [{
-          data: data,
-          backgroundColor: 'rgba(255,45,85,0.5)',
-          borderColor: '#ff2d55',
-          borderWidth: 1,
-          borderRadius: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: true,
-        plugins: {
-          legend: { display: false }
-        },
-        scales: {
-          y: { beginAtZero: true }
-        }
-      }
-    });
-    
-    const avg = data.reduce((a, b) => a + b, 0) / 30;
-    document.getElementById('monthlyExpenseAvg').textContent = `$${Math.round(avg)}/day`;
-  }
-}
-
-function addExpense() {
-  const category = document.getElementById('expenseCategory').value;
-  const description = document.getElementById('expenseDescription').value.trim();
-  const amount = parseFloat(document.getElementById('expenseAmount').value);
-  const dateKey = state.selectedDateKey;
-  
-  if (!description) { showToast('Enter description', 2000, 'error'); return; }
-  if (!amount || amount <= 0) { showToast('Enter valid amount', 2000, 'error'); return; }
-  
-  const newExpense = {
-    id: Date.now(),
-    date: dateKey,
-    category,
-    description,
-    amount
-  };
-  
-  EXPENSES.push(newExpense);
-  localStorage.setItem('expenses', JSON.stringify(EXPENSES));
-  
-  document.getElementById('expenseDescription').value = '';
-  document.getElementById('expenseAmount').value = '';
-  
-  renderExpenseTracker();
-  showToast(`✅ Expense added: $${amount.toFixed(2)}`, 2000, 'success');
-  playSound();
-}
-
-window.deleteExpense = function(id) {
-  if (confirm('Delete this expense?')) {
-    EXPENSES = EXPENSES.filter(e => e.id !== id);
-    localStorage.setItem('expenses', JSON.stringify(EXPENSES));
-    renderExpenseTracker();
-    showToast('Expense deleted', 1500);
-    playSound();
-  }
-};
-
-function setMonthlyBudget() {
-  const budget = parseFloat(document.getElementById('monthlyBudgetInput').value);
-  if (budget && budget > 0) {
-    MONTHLY_BUDGET = budget;
-    localStorage.setItem('monthlyBudget', budget);
-    document.getElementById('monthlyBudgetInput').value = '';
-    renderExpenseTracker();
-    showToast(`Budget set to $${budget.toFixed(2)}`, 2000, 'success');
-    playSound();
-  } else {
-    showToast('Enter valid budget', 2000, 'error');
-  }
-}
-
 // ============ TIMETABLE FUNCTIONS ============
 let currentTimetableDay = new Date().getDay();
 
@@ -3657,14 +2778,6 @@ function openDateReview(dateKey) {
     const cals = Object.values(MEAL_COMPLETIONS[dateKey]).reduce((s,m)=>s+(m.calories||0),0);
     html += `<div class="stat-pill">🍽️ Calories: <span style="color:var(--accent4);">${cals}</span></div>`;
   }
-  
-  // Add expense summary for the day
-  const dayExpenses = EXPENSES.filter(e => e.date === dateKey);
-  if (dayExpenses.length > 0) {
-    const dayTotal = dayExpenses.reduce((sum, e) => sum + e.amount, 0);
-    html += `<div class="stat-pill">💰 Spent: <span style="color:var(--accent6);">$${dayTotal.toFixed(2)}</span></div>`;
-  }
-  
   html += '</div>';
   content.innerHTML = html;
   modal.classList.add('active');
@@ -3709,7 +2822,7 @@ function undo() {
   if (state.history.length) {
     state.data = JSON.parse(state.history.pop());
     saveData();
-    renderAll(); renderCalorieTracker(); renderNutritionPlanner(); renderTimetableForDay(parseDateKey(state.selectedDateKey).getDay()); renderExpenseTracker();
+    renderAll(); renderCalorieTracker(); renderNutritionPlanner(); renderTimetableForDay(parseDateKey(state.selectedDateKey).getDay());
     updateAllCharts(); updateGreeting(); updateWeeklySummary();
     showToast('Undo successful', 2000, 'success');
   } else showToast('Nothing to undo', 1500);
@@ -3788,19 +2901,6 @@ const ACHIEVEMENTS = [
              tot.fat <= NUTRITION_GOALS.fat*1.1 &&
              tot.carb <= NUTRITION_GOALS.carbs*1.1;
     }
-  },
-  { id:'budget_master', name:'Budget Master', desc:'Stay under budget for a month', icon:'💰', condition: d => {
-      if (MONTHLY_BUDGET === 0) return false;
-      const today = new Date();
-      const currentMonth = today.getMonth();
-      const currentYear = today.getFullYear();
-      const monthlyExpenses = EXPENSES.filter(e => {
-        const expDate = new Date(e.date);
-        return expDate.getMonth() === currentMonth && expDate.getFullYear() === currentYear;
-      });
-      const totalSpent = monthlyExpenses.reduce((sum, e) => sum + e.amount, 0);
-      return totalSpent <= MONTHLY_BUDGET;
-    }
   }
 ];
 
@@ -3839,10 +2939,8 @@ function renderGoalsEditor() {
   const c = document.getElementById('goalsEditor');
   c.innerHTML = '';
   Object.entries(GOALS).forEach(([k,v]) => {
-    const allHabits = Object.values(HABITS).flat();
-    const habit = allHabits.find(h => h.name === k);
-    const cfg = habit ? getHabitConfig(habit.name) : null;
-    c.innerHTML += `<div style="margin-bottom:15px;"><label>${cfg?.icon||'🎯'} ${k} ${cfg ? `(${cfg.unit})` : ''}</label><input type="number" id="goal_${k}" value="${v}" class="w-100" style="padding:10px; background:var(--bg); border:0.5px solid var(--border); border-radius:14px;"></div>`;
+    const cfg = HABIT_CONFIG[k];
+    c.innerHTML += `<div style="margin-bottom:15px;"><label>${cfg?.icon||'🎯'} ${k} (${cfg?.unit||''})</label><input type="number" id="goal_${k}" value="${v}" class="w-100" style="padding:10px; background:var(--bg); border:0.5px solid var(--border); border-radius:14px;"></div>`;
   });
 }
 
@@ -3879,10 +2977,6 @@ function renderStatistics() {
   Object.values(CALORIE_DATA).forEach(day => { if (day.total > 0) { avgCal += day.total; calDays++; } });
   avgCal = calDays ? Math.round(avgCal / calDays) : 0;
   
-  // Expense stats
-  const totalExpenses = EXPENSES.reduce((sum, e) => sum + e.amount, 0);
-  const avgExpense = EXPENSES.length > 0 ? (totalExpenses / EXPENSES.length).toFixed(2) : 0;
-  
   c.innerHTML = `
     <div style="display:grid; gap:20px;">
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
@@ -3892,8 +2986,6 @@ function renderStatistics() {
       <div class="stat-pill">🍽️ Avg Cals <span style="color:var(--accent4);">${avgCal}</span></div>
       <div class="stat-pill">🏆 Best Day <span style="color:var(--accent2);">${days[bestDay]} (${bestPct}%)</span></div>
       <div class="stat-pill">🧠 Consistency <span style="color:var(--accent);">${calculateConsistencyScore()}</span></div>
-      <div class="stat-pill">💰 Total Expenses <span style="color:var(--accent6);">$${totalExpenses.toFixed(2)}</span></div>
-      <div class="stat-pill">📊 Avg Expense <span style="color:var(--accent6);">$${avgExpense}</span></div>
     </div>
   `;
 }
@@ -3905,9 +2997,7 @@ function exportData() {
     moodEnergy: MOOD_ENERGY, weeklyTimetable: WEEKLY_TIMETABLE,
     calorieData: CALORIE_DATA, calorieGoal: CALORIE_GOAL,
     nutritionGoals: NUTRITION_GOALS, mealPlans: MEAL_PLANS, mealCompletions: MEAL_COMPLETIONS,
-    userName: USER_NAME, lastDate: LAST_DATE,
-    customHabits: CUSTOM_HABITS,
-    expenses: EXPENSES, monthlyBudget: MONTHLY_BUDGET
+    userName: USER_NAME, lastDate: LAST_DATE
   };
   const blob = new Blob([JSON.stringify(exp,null,2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
@@ -3935,10 +3025,6 @@ function importData(json) {
     if (imp.mealCompletions) { MEAL_COMPLETIONS = imp.mealCompletions; localStorage.setItem('mealCompletions', JSON.stringify(MEAL_COMPLETIONS)); }
     if (imp.userName) { USER_NAME = imp.userName; localStorage.setItem('userName', USER_NAME); }
     if (imp.lastDate) { LAST_DATE = imp.lastDate; localStorage.setItem('lastDate', LAST_DATE); }
-    if (imp.customHabits) { CUSTOM_HABITS = imp.customHabits; localStorage.setItem('customHabits', JSON.stringify(CUSTOM_HABITS)); }
-    if (imp.expenses) { EXPENSES = imp.expenses; localStorage.setItem('expenses', JSON.stringify(EXPENSES)); }
-    if (imp.monthlyBudget) { MONTHLY_BUDGET = imp.monthlyBudget; localStorage.setItem('monthlyBudget', MONTHLY_BUDGET); }
-    HABITS = getHabits();
     saveData();
     return true;
   } catch(e) { return false; }
@@ -3967,12 +3053,6 @@ function resetCurrentDay() {
 
 window.closeModal = function(id) {
   document.getElementById(id).classList.remove('active');
-};
-
-window.deleteCustomHabit = function(id, name) {
-  if (confirm(`Delete habit "${name}"?`)) {
-    deleteCustomHabit(id, name);
-  }
 };
 
 function init() {
@@ -4024,10 +3104,16 @@ function init() {
   document.getElementById('saveJournalBtn').onclick = () => {
     const dk = state.selectedDateKey;
     const txt = document.getElementById('journalInput').value.trim();
+    const mood = document.getElementById('journalMood').value;
+    const energy = document.getElementById('journalEnergy').value;
     if (txt) {
       JOURNAL[dk] = txt;
       localStorage.setItem('disciplineJournal', JSON.stringify(JOURNAL));
       document.getElementById('journalInput').value = '';
+      if (mood || energy) {
+        MOOD_ENERGY[dk] = { mood: mood||null, energy: energy||null };
+        localStorage.setItem('moodEnergy', JSON.stringify(MOOD_ENERGY));
+      }
       renderJournal();
       showToast('Journal saved', 2000, 'success');
       playSound();
@@ -4091,16 +3177,6 @@ function init() {
   window.deleteMeal = deleteMeal;
   window.deleteTimetableEntry = deleteTimetableEntry;
   
-  // ============ EXPENSE TRACKER ============
-  document.getElementById('expenseBtn').onclick = () => {
-    document.getElementById('expenseCard').scrollIntoView({ behavior: 'smooth' });
-  };
-  
-  document.getElementById('setBudgetBtn').onclick = setMonthlyBudget;
-  document.getElementById('addExpenseBtn').onclick = addExpense;
-  
-  window.deleteExpense = deleteExpense;
-  
   document.getElementById('exportBtn').onclick = exportData;
   
   document.getElementById('importBtn').onclick = () => {
@@ -4112,7 +3188,7 @@ function init() {
     if (importData(txt)) {
       document.getElementById('importModal').classList.remove('active');
       document.getElementById('importData').value = '';
-      renderAll(); renderCalorieTracker(); renderNutritionPlanner(); renderTimetableForDay(parseDateKey(state.selectedDateKey).getDay()); renderExpenseTracker();
+      renderAll(); renderCalorieTracker(); renderNutritionPlanner(); renderTimetableForDay(parseDateKey(state.selectedDateKey).getDay());
       updateAllCharts(); updateGreeting(); updateWeeklySummary();
       showToast('Imported', 3000, 'success');
       playSound();
@@ -4122,50 +3198,6 @@ function init() {
   document.getElementById('ringsDoubleClick').ondblclick = () => {
     document.body.classList.toggle('focus-mode');
     showToast(document.body.classList.contains('focus-mode') ? 'Focus on' : 'Focus off', 1500);
-  };
-  
-  // ============ HABIT MANAGEMENT ============
-  document.getElementById('showAddHabitBtn').onclick = () => {
-    document.getElementById('addHabitForm').classList.toggle('active');
-  };
-  
-  document.getElementById('cancelAddHabitBtn').onclick = () => {
-    document.getElementById('addHabitForm').classList.remove('active');
-    document.getElementById('newHabitName').value = '';
-    document.getElementById('newHabitOptions').value = '';
-  };
-  
-  document.getElementById('resetHabitsBtn').onclick = resetToDefaultHabits;
-  
-  document.getElementById('newHabitType').onchange = function() {
-    const container = document.getElementById('newHabitOptionsContainer');
-    container.style.display = this.value === 'bool' ? 'none' : 'block';
-  };
-  
-  document.getElementById('saveNewHabitBtn').onclick = () => {
-    const name = document.getElementById('newHabitName').value.trim();
-    const category = document.getElementById('newHabitCategory').value;
-    const icon = document.getElementById('newHabitIcon').value;
-    const type = document.getElementById('newHabitType').value;
-    const options = document.getElementById('newHabitOptions').value;
-    
-    if (!name) { showToast('Enter habit name', 2000, 'error'); return; }
-    
-    // Check if habit already exists
-    const allHabits = Object.values(HABITS).flat();
-    if (allHabits.some(h => h.name === name)) {
-      showToast('Habit already exists', 2000, 'error');
-      return;
-    }
-    
-    addCustomHabit(name, category, icon, type, options);
-    
-    document.getElementById('addHabitForm').classList.remove('active');
-    document.getElementById('newHabitName').value = '';
-    document.getElementById('newHabitOptions').value = '';
-    
-    showToast(`Habit "${name}" added`, 2000, 'success');
-    playSound();
   };
   
   document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('active'); }));
@@ -4182,7 +3214,6 @@ function init() {
     if (e.key === 'c') document.getElementById('calorieCard').scrollIntoView({ behavior: 'smooth' });
     if (e.key === 'p') document.getElementById('timetableCard').scrollIntoView({ behavior: 'smooth' });
     if (e.key === 'n') document.getElementById('nutritionCard').scrollIntoView({ behavior: 'smooth' });
-    if (e.key === 'e') document.getElementById('expenseCard').scrollIntoView({ behavior: 'smooth' });
   });
   
   window.openDateReview = openDateReview;
@@ -4197,7 +3228,6 @@ function init() {
   renderCalorieTracker();
   renderNutritionPlanner();
   renderTimetableForDay(parseDateKey(state.selectedDateKey).getDay());
-  renderExpenseTracker();
   updateAllCharts();
   checkAchievements();
   
